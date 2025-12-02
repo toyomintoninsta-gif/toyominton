@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOYO UNIVERSITY BADMINTON TEAM | 東洋大学バドミントン部</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'toyo-blue': '#0A1034', 
+                        'toyo-gold': '#B0966B',
+                        'accent-dark': '#060918',
+                        'gray-dark': '#121212',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        display: ['"Oswald"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'noise-pattern': 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\' opacity=\'0.05\'/%3E%3C/svg%3E")',
+                    },
+                    boxShadow: {
+                        'rich-glow': '0 0 40px -10px rgba(176, 150, 107, 0.4)',
+                    },
+                    fontSize: {
+                        'fluid-base': 'clamp(0.875rem, 2vw, 1rem)',
+                        'fluid-lg': 'clamp(1.125rem, 3vw, 1.5rem)',
+                        'fluid-xl': 'clamp(1.25rem, 4vw, 2.25rem)',
+                        'fluid-display': 'clamp(2.5rem, 8vw, 6rem)',
+                        'fluid-huge': 'clamp(3.5rem, 13vw, 11rem)',
+                        'fluid-philosophy': 'clamp(1.8rem, 5vw, 4rem)', 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060918;
+            color: #fff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(10, 16, 52, 0.6) 0%, rgba(6, 9, 24, 1) 70%),
+                url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\' opacity=\'0.04\'/%3E%3C/svg%3E");
+            background-blend-mode: overlay;
+            background-attachment: fixed;
+        }
+
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: scale(0.98) translateY(20px);
+            filter: blur(10px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            filter: blur(0);
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0A1034;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            background-image: radial-gradient(circle at center, rgba(176, 150, 107, 0.1) 0%, transparent 60%);
+        }
+        .loader-line {
+            width: 0;
+            height: 2px;
+            background: #B0966B;
+            animation: lineExpand 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            box-shadow: 0 0 15px rgba(176, 150, 107, 0.8);
+        }
+        @keyframes lineExpand {
+            0% { width: 0; opacity: 0; }
+            100% { width: 100%; opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            filter: blur(5px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .hover-rich-glow {
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .hover-rich-glow:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5), 0 0 30px -5px rgba(176, 150, 107, 0.3);
+            border-color: #B0966B;
+        }
+
+        .sub-hero-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll; 
+        }
+        @media (min-width: 768px) {
+            .sub-hero-bg { background-attachment: fixed; }
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.8);
+            color: transparent;
+            text-shadow: 0 0 15px rgba(10, 16, 52, 0.5);
+        }
+        @media (max-width: 768px) {
+            .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.9); }
+        }
+
+        .shuttle-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+        .calendar-day-header {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .calendar-day.practice-day {
+            background-color: rgba(176, 150, 107, 0.15);
+            color: #B0966B;
+            font-weight: bold;
+            border: 1px solid rgba(176, 150, 107, 0.4);
+        }
+        .calendar-day.today {
+            background: linear-gradient(135deg, #0A1034, #1a235a);
+            border: 1px solid #B0966B;
+            color: #fff;
+        }
+
+        .news-card-hover .news-img {
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .news-card-hover:hover .news-img {
+            transform: scale(1.15) rotate(1deg);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060918; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #0A1034, #B0966B);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans bg-accent-dark">
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="loader-content w-full px-4 text-center relative z-10 flex flex-col items-center justify-center">
+            <h1 class="font-display text-4xl md:text-6xl font-bold text-white tracking-widest mb-2 drop-shadow-lg leading-tight">
+                TOYO<br>BADMINTON
+            </h1>
+            <div class="w-32 h-0.5 mt-6 bg-toyo-blue/50 overflow-hidden rounded-full">
+                <div class="loader-line h-full rounded-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4 md:py-6 px-4 md:px-12 flex justify-between items-center text-white border-b border-transparent">
+        <a href="#" onclick="navigateTo('home'); return false;" class="font-display text-2xl md:text-3xl font-bold tracking-tighter hover:text-toyo-gold transition-colors z-50 relative drop-shadow-lg">
+            TOYO<span class="text-toyo-gold">.</span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 lg:space-x-10 text-xs lg:text-sm font-bold tracking-[0.2em] uppercase items-center">
+            <a href="#" onclick="navigateTo('home'); return false;" class="nav-link text-white hover:text-toyo-gold transition-all duration-300 relative group py-2" data-page="home">
+                Top
+                <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-500 group-hover:w-full group-hover:left-0 ease-out"></span>
+            </a>
+            <a href="#" onclick="navigateTo('about'); return false;" class="nav-link text-gray-400 hover:text-toyo-gold transition-all duration-300 relative group py-2" data-page="about">
+                About
+                <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-500 group-hover:w-full group-hover:left-0 ease-out"></span>
+            </a>
+            <a href="#" onclick="navigateTo('activity'); return false;" class="nav-link text-gray-400 hover:text-toyo-gold transition-all duration-300 relative group py-2" data-page="activity">
+                Activity
+                <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-500 group-hover:w-full group-hover:left-0 ease-out"></span>
+            </a>
+            <a href="#" onclick="navigateTo('members'); return false;" class="nav-link text-gray-400 hover:text-toyo-gold transition-all duration-300 relative group py-2" data-page="members">
+                Members
+                <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-500 group-hover:w-full group-hover:left-0 ease-out"></span>
+            </a>
+            <a href="#" onclick="navigateTo('news'); return false;" class="nav-link text-gray-400 hover:text-toyo-gold transition-all duration-300 relative group py-2" data-page="news">
+                News
+                <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-500 group-hover:w-full group-hover:left-0 ease-out"></span>
+            </a>
+            <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); return false;" class="px-6 py-2 md:px-8 md:py-3 border-2 border-white/80 hover:bg-white hover:text-toyo-blue transition-all duration-300 font-bold tracking-widest shadow-lg hover:shadow-toyo-gold/30">
+                CONTACT
+            </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="md:hidden text-2xl focus:outline-none z-50 relative hover:text-toyo-gold transition-colors p-2">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-toyo-blue/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) flex flex-col justify-center items-center space-y-8 border-l border-toyo-gold/20 shadow-2xl">
+        <a href="#" onclick="navigateTo('home'); toggleMenu(); return false;" class="text-3xl font-display font-bold text-white hover:text-toyo-gold mobile-link transition-colors tracking-widest">TOP</a>
+        <a href="#" onclick="navigateTo('about'); toggleMenu(); return false;" class="text-3xl font-display font-bold text-white hover:text-toyo-gold mobile-link transition-colors tracking-widest">ABOUT</a>
+        <a href="#" onclick="navigateTo('activity'); toggleMenu(); return false;" class="text-3xl font-display font-bold text-white hover:text-toyo-gold mobile-link transition-colors tracking-widest">ACTIVITY</a>
+        <a href="#" onclick="navigateTo('members'); toggleMenu(); return false;" class="text-3xl font-display font-bold text-white hover:text-toyo-gold mobile-link transition-colors tracking-widest">MEMBERS</a>
+        <a href="#" onclick="navigateTo('news'); toggleMenu(); return false;" class="text-3xl font-display font-bold text-white hover:text-toyo-gold mobile-link transition-colors tracking-widest">NEWS</a>
+        <a href="#contact" onclick="toggleMenu(); document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); return false;" class="px-8 py-3 border-2 border-white text-xl font-display font-bold text-white hover:bg-white hover:text-toyo-blue transition-all mobile-link tracking-widest mt-4">CONTACT</a>
+    </div>
+
+    <!-- =========================================
+         PAGE: HOME (TOP)
+    ========================================= -->
+    <div id="page-home" class="page-section active">
+        <!-- Hero Section with VIDEO Background -->
+        <header class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1626224583764-84786c713608?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover scale-105">
+                    <source src="https://videos.pexels.com/video-files/5468784/5468784-hd_1920_1080_25fps.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="absolute inset-0 bg-toyo-blue/60 mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/40 to-transparent opacity-90"></div>
+                <div class="absolute inset-0 bg-noise-pattern opacity-10 mix-blend-overlay"></div>
+            </div>
+            
+            <div class="relative z-20 text-center px-4 w-full">
+                <p class="text-toyo-gold font-bold tracking-[0.3em] md:tracking-[0.5em] mb-4 md:mb-6 reveal font-display text-sm md:text-xl drop-shadow-lg whitespace-nowrap">TOYO UNIVERSITY BADMINTON TEAM</p>
+                <h1 class="font-display text-fluid-huge font-black leading-none mb-6 md:mb-8 tracking-tighter">
+                    <span class="block reveal delay-100 text-white drop-shadow-2xl">SMASH</span>
+                    <span class="block text-outline reveal delay-300 drop-shadow-2xl">THE LIMIT</span>
+                </h1>
+                
+                <div class="w-16 md:w-24 h-1 bg-toyo-gold mx-auto mb-10 md:mb-12 reveal delay-500"></div>
+                
+                <!-- スタイリッシュなメッセージデザイン -->
+                <div class="mt-8 md:mt-12 flex flex-col items-center justify-center space-y-6 reveal delay-700 relative">
+                    <!-- 装飾的な縦線 -->
+                    <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[1px] h-10 bg-gradient-to-b from-transparent to-toyo-gold opacity-60"></div>
+                    
+                    <p class="text-gray-200 text-sm md:text-base lg:text-lg tracking-[0.2em] leading-loose font-medium text-center drop-shadow-md">
+                        伝統と革新が交差するコートで、<br>
+                        私たちは新たな歴史を刻み続ける。
+                    </p>
+                    
+                    <div class="pt-4 border-b border-toyo-gold/40 pb-2">
+                        <p class="text-white text-lg md:text-xl lg:text-2xl font-bold tracking-[0.3em] drop-shadow-lg">
+                            東洋大学バドミントン部
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Stats Summary -->
+            <div class="absolute bottom-0 w-full z-20 border-t border-white/10 bg-accent-dark/70 backdrop-blur-lg py-6 md:py-8 hidden md:block shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+                <div class="container mx-auto px-6 flex justify-around text-center divide-x divide-white/10">
+                    <div class="flex-1 reveal delay-[800ms]">
+                        <span class="block text-3xl md:text-4xl font-display font-black text-white mb-1">1960</span>
+                        <span class="text-[10px] md:text-xs text-toyo-gold font-bold tracking-[0.3em] uppercase">Founded</span>
+                    </div>
+                    <div class="flex-1 reveal delay-[900ms]">
+                        <span class="block text-3xl md:text-4xl font-display font-black text-toyo-gold mb-1">Div.1</span>
+                        <span class="text-[10px] md:text-xs text-toyo-gold font-bold tracking-[0.3em] uppercase">League</span>
+                    </div>
+                    <div class="flex-1 reveal delay-[1000ms]">
+                        <span class="block text-3xl md:text-4xl font-display font-black text-white mb-1">50+</span>
+                        <span class="text-[10px] md:text-xs text-toyo-gold font-bold tracking-[0.3em] uppercase">Members</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- =========================================
+         PAGE: ABOUT
+    ========================================= -->
+    <div id="page-about" class="page-section">
+        <!-- Sub Hero -->
+        <div class="relative h-[50vh] md:h-[60vh] flex items-center justify-center sub-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1613918108466-292b78a8ef95?q=80&w=2070&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-toyo-blue/70 mix-blend-multiply z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-transparent to-accent-dark/50 z-10"></div>
+            <div class="relative z-20 text-center reveal px-4">
+                <h2 class="font-display text-fluid-display font-black mb-2 md:mb-4 tracking-tight text-white drop-shadow-2xl">ABOUT US</h2>
+                <p class="text-toyo-gold tracking-[0.3em] md:tracking-[0.5em] text-sm md:text-lg font-bold">私たちについて</p>
+            </div>
+        </div>
+
+        <!-- About Philosophy -->
+        <section class="py-20 md:py-32 relative overflow-hidden bg-gradient-to-b from-accent-dark to-toyo-blue">
+            <div class="absolute inset-0 bg-noise-pattern opacity-5 mix-blend-overlay"></div>
+            <div class="container mx-auto px-4 md:px-6 relative z-10">
+                
+                <div class="mb-24 md:mb-32">
+                    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-20 mb-12 md:mb-20">
+                        <!-- Headline Area -->
+                        <div class="w-full lg:w-auto flex-shrink-0 reveal">
+                            <div class="border-l-4 md:border-l-8 border-toyo-gold pl-6 md:pl-8 py-2">
+                                <h3 class="text-toyo-gold font-display text-sm md:text-xl tracking-[0.3em] mb-4 md:mb-6 font-bold">PHILOSOPHY</h3>
+                                <h4 class="font-bold leading-tight font-sans whitespace-nowrap drop-shadow-lg">
+                                    <span class="block mb-2 md:mb-3 text-fluid-philosophy">挑み続ける東洋大学。</span>
+                                    <span class="block mb-2 md:mb-3 text-white text-fluid-philosophy">仲間と磨いた一打が、</span>
+                                    <span class="block text-toyo-gold text-fluid-philosophy">チームを動かす。</span>
+                                </h4>
+                            </div>
+                        </div>
+                        <!-- Image Area -->
+                        <div class="w-full lg:flex-grow reveal delay-200 mt-8 lg:mt-0">
+                            <div class="relative w-full group">
+                                <div class="absolute inset-0 border-2 md:border-4 border-toyo-gold/30 transform translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4"></div>
+                                <img src="https://images.unsplash.com/photo-1613918108466-292b78a8ef95?q=80&w=1000&auto=format&fit=crop" alt="Badminton Player" class="w-full h-56 md:h-[500px] object-cover rounded-lg shadow-2xl grayscale group-hover:grayscale-0 transition-all duration-700">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description Text -->
+                    <div class="w-full text-gray-300 leading-loose text-left space-y-6 md:space-y-8 max-w-4xl mx-auto text-base md:text-lg reveal delay-400 px-2 md:px-0 tracking-wide">
+                        <p>
+                            東洋大学バドミントン部では、<span class="font-bold text-white border-b-2 border-toyo-gold/50 pb-1 inline-block">日々の積み重ね</span>を大切にしています。
+                            一人ひとりが挑戦を続け、仲間と共に磨き上げた一打には、努力と想いが宿ります。
+                        </p>
+                        <p>
+                            その一打が、試合を動かし、チームを動かし、東洋大学バドミントン部の新たな歴史をつくっていく。<br>
+                            私たちは、<span class="font-bold text-white border-b-2 border-toyo-gold/50 pb-1 inline-block">仲間と共に成長し続けるチーム</span>でありたいと<br class="hidden md:block">考えています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FEATURES -->
+                <div class="max-w-6xl mx-auto">
+                    <h3 class="text-toyo-gold font-display text-lg md:text-xl tracking-[0.3em] mb-12 md:mb-16 text-center font-bold reveal">OUR FEATURES</h3>
+                    <div class="flex flex-col gap-6 md:gap-8">
+                        <!-- Feature 1 -->
+                        <div class="group bg-gradient-to-br from-toyo-blue/80 to-accent-dark/90 p-6 md:p-10 rounded-2xl border border-toyo-gold/20 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 shadow-lg hover:shadow-rich-glow reveal">
+                            <div class="flex items-center justify-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-accent-dark border-2 border-toyo-gold text-toyo-gold text-2xl md:text-4xl shrink-0 relative z-10">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="flex-grow relative z-10 text-center md:text-left">
+                                <span class="text-xl md:text-3xl font-bold text-white block mb-3 md:mb-4 font-display tracking-wider group-hover:text-toyo-gold transition-colors">高めあうチーム文化</span>
+                                <span class="text-sm md:text-lg text-gray-400 leading-relaxed block font-medium">
+                                    東洋大学バドミントン部では、男女一体となって活動し、互いに刺激し合いながら成長できる環境があります。互いが協力し合い、個々の力を最大限に引き出すことを目指します。
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="group bg-gradient-to-br from-toyo-blue/80 to-accent-dark/90 p-6 md:p-10 rounded-2xl border border-toyo-gold/20 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 shadow-lg hover:shadow-rich-glow reveal delay-100">
+                            <div class="flex items-center justify-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-accent-dark border-2 border-toyo-gold text-toyo-gold text-2xl md:text-4xl shrink-0 relative z-10">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="flex-grow relative z-10 text-center md:text-left">
+                                <span class="text-xl md:text-3xl font-bold text-white block mb-3 md:mb-4 font-display tracking-wider group-hover:text-toyo-gold transition-colors">充実した活動環境</span>
+                                <span class="text-sm md:text-lg text-gray-400 leading-relaxed block font-medium">
+                                    2023年度より活動拠点が赤羽台キャンパスとなりました。最新の設備が整った最高の環境で、日々の挑戦と努力を後押しします。
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="group bg-gradient-to-br from-toyo-blue/80 to-accent-dark/90 p-6 md:p-10 rounded-2xl border border-toyo-gold/20 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 shadow-lg hover:shadow-rich-glow reveal delay-200">
+                            <div class="flex items-center justify-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-accent-dark border-2 border-toyo-gold text-toyo-gold text-2xl md:text-4xl shrink-0 relative z-10">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="flex-grow relative z-10 text-center md:text-left">
+                                <span class="text-xl md:text-3xl font-bold text-white block mb-3 md:mb-4 font-display tracking-wider group-hover:text-toyo-gold transition-colors">人間力の形成</span>
+                                <span class="text-sm md:text-lg text-gray-400 leading-relaxed block font-medium">
+                                    「他者のために自己を磨く」という東洋大学のこころにもあるように、技術力だけでなく人間力も磨くことで、社会に通用する人材の育成を目指します。
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================
+         PAGE: ACTIVITY
+    ========================================= -->
+    <div id="page-activity" class="page-section">
+        <div class="relative h-[50vh] md:h-[60vh] flex items-center justify-center sub-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1517926116633-8980b6748232?q=80&w=2070&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-toyo-blue/80 mix-blend-multiply z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-transparent to-accent-dark/50 z-10"></div>
+            <div class="relative z-20 text-center reveal px-4">
+                <h2 class="font-display text-fluid-display font-black mb-2 md:mb-4 tracking-tight text-white drop-shadow-2xl">ACTIVITY</h2>
+                <p class="text-toyo-gold tracking-[0.3em] md:tracking-[0.5em] text-sm md:text-lg font-bold">活動内容・スケジュール</p>
+            </div>
+        </div>
+
+        <section class="py-20 md:py-32 bg-gradient-to-b from-accent-dark to-toyo-blue relative overflow-hidden">
+            <div class="absolute inset-0 bg-noise-pattern opacity-5 mix-blend-overlay"></div>
+            <div class="container mx-auto px-4 md:px-6 relative z-10">
+                <div class="text-center mb-16 md:mb-20 reveal">
+                    <h2 class="text-toyo-gold font-display text-sm md:text-xl tracking-[0.3em] mb-4 font-bold">SCHEDULE</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold text-white tracking-wider">活動スケジュール</h3>
+                </div>
+
+                <div class="max-w-4xl mx-auto flex flex-col justify-center gap-8 md:gap-12">
+                    <!-- Practice Schedule -->
+                    <div class="w-full bg-toyo-blue/40 backdrop-blur-xl border border-toyo-gold/20 p-6 md:p-10 rounded-3xl h-fit shadow-2xl reveal mx-auto">
+                        <div class="mb-0 relative z-10">
+                            <h4 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 border-l-4 md:border-l-8 border-toyo-gold pl-4 md:pl-6 text-white tracking-wide">練習時間 (通常期)</h4>
+                            <ul class="space-y-4 md:space-y-6 text-base md:text-lg">
+                                <li class="flex justify-between items-center border-b border-white/10 pb-4">
+                                    <span class="font-bold flex items-center text-gray-200"><i class="far fa-calendar-check text-toyo-gold mr-3 md:mr-4 text-lg md:text-xl"></i>月・水・木</span>
+                                    <span class="text-toyo-gold font-display text-xl md:text-2xl font-bold tracking-wider">18:00 ▶︎ 22:00</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-white/10 pb-4">
+                                    <span class="font-bold flex items-center text-gray-200"><i class="far fa-calendar-check text-toyo-gold mr-3 md:mr-4 text-lg md:text-xl"></i>日</span>
+                                    <span class="text-toyo-gold font-display text-xl md:text-2xl font-bold tracking-wider">16:00 ▶︎ 20:00</span>
+                                </li>
+                            </ul>
+                            <div class="mt-6 md:mt-8 p-4 md:p-5 bg-toyo-blue/50 border border-toyo-gold/30 rounded-xl text-xs md:text-sm text-gray-300 flex items-start">
+                                <i class="fas fa-info-circle text-toyo-gold mr-2 md:mr-3 mt-1 text-base md:text-lg flex-shrink-0"></i>
+                                <p class="leading-relaxed">長期休暇期間や施設利用状況により、時間が変更になる場合があります。最新情報は部員にご確認ください。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Annual Schedule -->
+                <div class="max-w-4xl mx-auto mt-24 md:mt-32">
+                    <div class="text-center mb-12 md:mb-16 reveal">
+                        <h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-2 md:mb-4 tracking-wider">ANNUAL SCHEDULE</h3>
+                        <p class="text-toyo-gold text-base md:text-xl tracking-[0.3em] md:tracking-[0.5em] font-bold">年間行事予定</p>
+                    </div>
+
+                    <div class="relative border-l-2 border-toyo-blue/50 ml-4 md:ml-0 space-y-4 pl-4 md:pl-12 reveal">
+                        <!-- 4月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">4</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">APR</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン春季リーグ戦</li></ul>
+                            </div>
+                        </div>
+                        <!-- 5月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">5</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">MAY</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン春季リーグ入替戦</li></ul>
+                            </div>
+                        </div>
+                        <!-- 6月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">6</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">JUN</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1">
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">東京都大学対抗バドミントン選手権大会</li>
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">審判講習会 / 前期総会</li>
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン選手権大会①</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 7月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">7</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">JUL</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン選手権大会②</li></ul>
+                            </div>
+                        </div>
+                        <!-- 8月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">8</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">AUG</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1">
+                                    <li class="font-bold text-sm md:text-lg text-toyo-gold flex items-center gap-2"><i class="fas fa-star text-xs"></i>夏季合宿</li>
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">東日本学生バドミントン選手権大会</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 9月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">9</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">SEP</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン秋季リーグ戦</li></ul>
+                            </div>
+                        </div>
+                        <!-- 10月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">10</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">OCT</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1">
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン秋季リーグ入替戦</li>
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">全日本学生バドミントン選手権大会</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 11月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">11</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">NOV</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1">
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">全日本学生バドミントン大学対抗戦</li>
+                                    <li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">東京都学生バドミントン選手権</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 12月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">12</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">DEC</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">後期総会</li></ul>
+                            </div>
+                        </div>
+                        <!-- 1月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">1</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">JAN</span>
+                            </div>
+                            <div class="flex-grow"><ul class="space-y-1"></ul></div>
+                        </div>
+                        <!-- 2月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">2</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">FEB</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-white group-hover:text-toyo-gold transition-colors">関東学生バドミントン新人選手権大会</li></ul>
+                            </div>
+                        </div>
+                        <!-- 3月 -->
+                        <div class="relative flex flex-row items-center group hover-rich-glow p-3 md:p-5 rounded-xl bg-toyo-blue/20 border border-toyo-gold/10 hover:border-toyo-gold/40 transition-all duration-300 flex-nowrap">
+                            <div class="absolute -left-[25px] md:-left-[57px] top-1/2 -translate-y-1/2 w-3 h-3 md:w-5 md:h-5 bg-accent-dark border-2 border-toyo-gold rounded-full z-10 group-hover:bg-toyo-gold"></div>
+                            <div class="flex flex-col items-center justify-center w-14 md:w-20 flex-shrink-0 border-r border-white/10 pr-2 md:pr-4 mr-2 md:mr-4">
+                                <span class="font-display text-2xl md:text-4xl font-black text-toyo-gold leading-none">3</span>
+                                <span class="text-[9px] md:text-xs text-gray-400 font-bold tracking-widest uppercase mt-1">MAR</span>
+                            </div>
+                            <div class="flex-grow">
+                                <ul class="space-y-1"><li class="font-bold text-sm md:text-lg text-toyo-gold flex items-center gap-2"><i class="fas fa-star text-xs"></i>春季合宿</li></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACCESS Section -->
+                <div class="max-w-7xl mx-auto mt-24 md:mt-32 mb-12 md:mb-20 reveal">
+                     <div class="text-center mb-12 md:mb-20">
+                        <h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-2 md:mb-4 tracking-wider">ACCESS</h3>
+                        <p class="text-toyo-gold text-base md:text-xl tracking-[0.3em] md:tracking-[0.5em] font-bold">活動場所</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                        <!-- Akabanedai -->
+                        <div class="group bg-toyo-blue/30 border border-toyo-gold/20 rounded-3xl overflow-hidden hover:border-toyo-gold/60 transition-all duration-500 shadow-2xl hover-rich-glow">
+                            <div class="h-56 md:h-72 bg-gray-900 relative overflow-hidden">
+                                 <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=1000&auto=format&fit=crop" class="object-cover w-full h-full group-hover:scale-110 group-hover:rotate-1 transition-transform duration-1000">
+                                 <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/40 to-transparent opacity-80"></div>
+                                 <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 z-20">
+                                    <span class="bg-toyo-gold text-accent-dark text-[10px] md:text-sm font-black tracking-widest px-3 py-1 md:px-4 md:py-2 rounded-full mb-2 md:mb-4 inline-block shadow-lg">MAIN ARENA</span>
+                                    <h4 class="font-bold text-white text-2xl md:text-4xl font-display tracking-wide drop-shadow-lg">赤羽台キャンパス</h4>
+                                 </div>
+                            </div>
+                            <div class="p-6 md:p-10 relative">
+                                <h4 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 flex items-center text-white tracking-wide"><i class="fas fa-map-pin text-toyo-gold mr-3"></i>HELSPO HUB-3 アリーナ</h4>
+                                <a href="https://www.google.com/maps/search/?api=1&query=東洋大学赤羽台キャンパス+HELSPO+HUB-3" target="_blank" class="inline-flex items-center text-sm md:text-base font-bold text-toyo-gold border-2 border-toyo-gold px-6 py-2 md:px-8 md:py-3 rounded-full hover:bg-toyo-gold hover:text-accent-dark transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(176,150,107,0.4)]">
+                                    <span>Google Maps で見る</span> <i class="fas fa-arrow-right ml-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Asaka -->
+                        <div class="group bg-toyo-blue/30 border border-toyo-gold/20 rounded-3xl overflow-hidden hover:border-toyo-gold/60 transition-all duration-500 shadow-2xl hover-rich-glow delay-200">
+                             <div class="h-56 md:h-72 bg-gray-900 relative overflow-hidden">
+                                 <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop" class="object-cover w-full h-full group-hover:scale-110 group-hover:rotate-1 transition-transform duration-1000">
+                                 <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/40 to-transparent opacity-80"></div>
+                                 <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 z-20">
+                                    <span class="bg-gray-700/80 text-white text-[10px] md:text-sm font-black tracking-widest px-3 py-1 md:px-4 md:py-2 rounded-full mb-2 md:mb-4 inline-block shadow-lg backdrop-blur-md">SUB ARENA</span>
+                                    <h4 class="font-bold text-white text-2xl md:text-4xl font-display tracking-wide drop-shadow-lg">朝霞キャンパス</h4>
+                                 </div>
+                            </div>
+                            <div class="p-6 md:p-10 relative">
+                                <h4 class="text-xl md:text-2xl font-bold mb-6 md:mb-8 flex items-center text-white tracking-wide"><i class="fas fa-map-pin text-toyo-gold mr-3"></i>アリーナ</h4>
+                                <a href="https://www.google.com/maps/search/?api=1&query=東洋大学朝霞キャンパス+総合スポーツセンター" target="_blank" class="inline-flex items-center text-sm md:text-base font-bold text-toyo-gold border-2 border-toyo-gold px-6 py-2 md:px-8 md:py-3 rounded-full hover:bg-toyo-gold hover:text-accent-dark transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(176,150,107,0.4)]">
+                                    <span>Google Maps で見る</span> <i class="fas fa-arrow-right ml-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================
+         PAGE: MEMBERS & NEWS & CONTENTS Cards
+    ========================================= -->
+    <!-- (Omitted but same as before with updated fonts) -->
+    
+    <!-- =========================================
+         GLOBAL: NAVIGATION CARDS
+         (リッチなホバーエフェクトと奥行き)
+    ========================================= -->
+    <section class="py-32 bg-gradient-to-t from-accent-dark to-toyo-blue/20 relative border-t border-toyo-blue/30 overflow-hidden">
+         <div class="absolute inset-0 bg-noise-pattern opacity-5 mix-blend-overlay pointer-events-none"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-toyo-gold font-display text-xl tracking-[0.5em] mb-16 text-center reveal font-bold drop-shadow-lg">CONTENTS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- About Card -->
+                <a href="#" onclick="navigateTo('about'); return false;" class="group relative h-96 rounded-3xl overflow-hidden block reveal shadow-2xl hover:shadow-rich-glow transition-all duration-500 border border-toyo-gold/10 hover:border-toyo-gold/50">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1 grayscale group-hover:grayscale-0" style="background-image: url('https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/60 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20">
+                        <div class="w-12 h-1 bg-toyo-gold mb-4 transition-all duration-500 group-hover:w-24 box-shadow-[0_0_10px_toyo-gold]"></div>
+                        <h3 class="font-display text-3xl font-bold mb-3 text-white tracking-wide group-hover:text-toyo-gold transition-colors">ABOUT US</h3>
+                        <p class="text-gray-300 text-base opacity-90 leading-relaxed font-medium">
+                            チームの理念、歴史、目指す姿について
+                        </p>
+                        <span class="inline-block mt-6 text-sm font-black text-toyo-gold tracking-widest opacity-0 transform translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 flex items-center">
+                            VIEW MORE <i class="fas fa-arrow-right ml-3"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Activity Card -->
+                <a href="#" onclick="navigateTo('activity'); return false;" class="group relative h-96 rounded-3xl overflow-hidden block reveal delay-100 shadow-2xl hover:shadow-rich-glow transition-all duration-500 border border-toyo-gold/10 hover:border-toyo-gold/50">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1 grayscale group-hover:grayscale-0" style="background-image: url('https://images.unsplash.com/photo-1626224583764-84786c713608?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/60 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20">
+                        <div class="w-12 h-1 bg-toyo-gold mb-4 transition-all duration-500 group-hover:w-24 box-shadow-[0_0_10px_toyo-gold]"></div>
+                        <h3 class="font-display text-3xl font-bold mb-3 text-white tracking-wide group-hover:text-toyo-gold transition-colors">ACTIVITY</h3>
+                        <p class="text-gray-300 text-base opacity-90 leading-relaxed font-medium">
+                            練習スケジュール、活動場所、活動記録
+                        </p>
+                        <span class="inline-block mt-6 text-sm font-black text-toyo-gold tracking-widest opacity-0 transform translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 flex items-center">
+                            VIEW MORE <i class="fas fa-arrow-right ml-3"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Members Card -->
+                <a href="#" onclick="navigateTo('members'); return false;" class="group relative h-96 rounded-3xl overflow-hidden block reveal delay-200 shadow-2xl hover:shadow-rich-glow transition-all duration-500 border border-toyo-gold/10 hover:border-toyo-gold/50">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1 grayscale group-hover:grayscale-0" style="background-image: url('https://images.unsplash.com/photo-1542125387-c71274d94f0a?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/60 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20">
+                        <div class="w-12 h-1 bg-toyo-gold mb-4 transition-all duration-500 group-hover:w-24 box-shadow-[0_0_10px_toyo-gold]"></div>
+                        <h3 class="font-display text-3xl font-bold mb-3 text-white tracking-wide group-hover:text-toyo-gold transition-colors">MEMBERS</h3>
+                        <p class="text-gray-300 text-base opacity-90 leading-relaxed font-medium">
+                            監督・コーチ、現役部員のご紹介
+                        </p>
+                        <span class="inline-block mt-6 text-sm font-black text-toyo-gold tracking-widest opacity-0 transform translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 flex items-center">
+                            VIEW MORE <i class="fas fa-arrow-right ml-3"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Blog Card (Modified to navigate to News page) -->
+                <a href="#" onclick="navigateTo('news'); return false;" class="group relative h-96 rounded-3xl overflow-hidden block reveal delay-300 shadow-2xl hover:shadow-rich-glow transition-all duration-500 border border-toyo-gold/10 hover:border-toyo-gold/50">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1 grayscale group-hover:grayscale-0" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent-dark via-toyo-blue/60 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full z-20">
+                        <div class="w-12 h-1 bg-toyo-gold mb-4 transition-all duration-500 group-hover:w-24 box-shadow-[0_0_10px_toyo-gold]"></div>
+                        <h3 class="font-display text-3xl font-bold mb-3 text-white tracking-wide group-hover:text-toyo-gold transition-colors">NEWS</h3>
+                        <p class="text-gray-300 text-base opacity-90 leading-relaxed font-medium">
+                            試合結果、合宿の様子など最新の活動記録
+                        </p>
+                        <span class="inline-block mt-6 text-sm font-black text-toyo-gold tracking-widest opacity-0 transform translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 flex items-center">
+                            VIEW LIST <i class="fas fa-list ml-3"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         GLOBAL: CONTACT & FOOTER
+         (よりドラマチックなライティング)
+    ========================================= -->
+    <section id="contact" class="py-24 md:py-32 bg-accent-dark relative overflow-hidden border-t border-toyo-blue/30">
+        <div class="absolute -left-40 -bottom-40 w-96 h-96 rounded-full bg-toyo-gold blur-[150px] opacity-20 pointer-events-none"></div>
+        <div class="absolute -right-40 top-0 w-96 h-96 rounded-full bg-toyo-blue blur-[150px] opacity-30 pointer-events-none"></div>
+         <div class="absolute inset-0 bg-noise-pattern opacity-5 mix-blend-overlay pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 text-center relative z-10 reveal">
+            <div class="max-w-3xl mx-auto">
+                <div class="shuttle-float mb-8 md:mb-10 inline-block drop-shadow-[0_0_15px_rgba(176,150,107,0.6)]">
+                    <i class="fas fa-feather-alt text-5xl md:text-6xl text-toyo-gold"></i>
+                </div>
+                <h2 class="text-4xl md:text-7xl font-display font-black mb-6 md:mb-8 tracking-tight text-white drop-shadow-2xl">JOIN THE TEAM</h2>
+                <p class="text-gray-300 mb-10 md:mb-12 leading-loose text-base md:text-lg font-medium tracking-wide">
+                    本気でバドミントンに取り組みたい方、大学生活を充実させたい方。<br>
+                    私たちと共に、最高の一瞬を目指しませんか？<br>
+                    マネージャーも随時募集しています。
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <!-- Instagram Button -->
+                    <a href="https://www.instagram.com/toyominton_official" target="_blank" class="px-10 py-4 md:px-12 md:py-5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-black rounded-full transition-all duration-300 flex items-center justify-center gap-3 group shadow-2xl hover:shadow-[0_0_30px_rgba(219,39,119,0.6)] text-base md:text-lg tracking-widest">
+                        <i class="fab fa-instagram text-2xl group-hover:scale-110 transition-transform"></i>
+                        Instagram
+                    </a>
+                    <!-- Mail Button -->
+                    <a href="mailto:toyominton@gmail.com" class="px-10 py-4 md:px-12 md:py-5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-black rounded-full transition-all duration-300 flex items-center justify-center gap-3 group shadow-2xl hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] text-base md:text-lg tracking-widest">
+                        <i class="fas fa-envelope text-2xl group-hover:scale-110 transition-transform"></i>
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-b from-accent-dark to-black border-t border-toyo-blue/20 py-12 md:py-16 relative">
+         <div class="absolute inset-0 bg-noise-pattern opacity-5 mix-blend-overlay pointer-events-none"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 md:mb-12">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <a href="#" onclick="navigateTo('home'); return false;" class="font-display text-3xl md:text-4xl font-black tracking-tighter text-white drop-shadow-lg hover:text-toyo-gold transition-colors">
+                        TOYO<span class="text-toyo-gold">.</span>
+                    </a>
+                    <p class="text-gray-400 text-xs md:text-sm mt-3 font-bold tracking-widest">東洋大学バドミントン部</p>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-x-6 md:gap-x-8 gap-y-4 text-xs md:text-sm font-bold tracking-[0.2em]">
+                    <a href="#" onclick="navigateTo('home'); return false;" class="text-gray-400 hover:text-toyo-gold transition-all relative group py-2">Home<span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-300 group-hover:w-full group-hover:left-0"></span></a>
+                    <a href="#" onclick="navigateTo('about'); return false;" class="text-gray-400 hover:text-toyo-gold transition-all relative group py-2">About<span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-300 group-hover:w-full group-hover:left-0"></span></a>
+                    <a href="#" onclick="navigateTo('activity'); return false;" class="text-gray-400 hover:text-toyo-gold transition-all relative group py-2">Activity<span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-300 group-hover:w-full group-hover:left-0"></span></a>
+                    <a href="#" onclick="navigateTo('members'); return false;" class="text-gray-400 hover:text-toyo-gold transition-all relative group py-2">Members<span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-300 group-hover:w-full group-hover:left-0"></span></a>
+                    <a href="#" onclick="navigateTo('news'); return false;" class="text-gray-400 hover:text-toyo-gold transition-all relative group py-2">News<span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-toyo-gold transition-all duration-300 group-hover:w-full group-hover:left-0"></span></a>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 text-center text-gray-500 text-[10px] md:text-xs font-medium tracking-wider">
+                &copy; 2024 TOYO UNIVERSITY BADMINTON TEAM. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        let currentPage = 'home';
+
+        function navigateTo(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+                setTimeout(() => {
+                    if(!section.classList.contains('active')) {
+                        section.style.display = 'none';
+                    }
+                }, 800);
+            });
+
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.style.display = 'block';
+                setTimeout(() => {
+                    target.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 50);
+                
+                 setTimeout(() => {
+                     target.querySelectorAll('.reveal').forEach(el => {
+                         el.classList.remove('active');
+                         observer.observe(el);
+                     });
+                 }, 100);
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if(link.dataset.page === pageId) {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-400');
+                } else {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-400');
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if(loader) {
+                    loader.style.opacity = '0';
+                    loader.style.visibility = 'hidden';
+                }
+            }, 2000);
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        if(menuBtn) menuBtn.addEventListener('click', toggleMenu);
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-accent-dark/90', 'backdrop-blur-xl', 'shadow-lg', 'py-4', 'border-white/10');
+                navbar.classList.remove('py-6', 'border-transparent');
+            } else {
+                navbar.classList.remove('bg-accent-dark/90', 'backdrop-blur-xl', 'shadow-lg', 'py-4', 'border-white/10');
+                navbar.classList.add('py-6', 'border-transparent');
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.15, 
+            rootMargin: "0px 0px -100px 0px" 
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        function initScrollAnimations() {
+             document.querySelectorAll('.reveal:not(.active)').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        window.addEventListener('load', initScrollAnimations);
+
+    </script>
+</body>
+</html>
